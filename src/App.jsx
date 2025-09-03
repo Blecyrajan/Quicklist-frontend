@@ -8,13 +8,13 @@ function App() {
 
   // Fetch all tasks
   useEffect(() => {
-    axios.get("http://localhost:5000/tasks").then(res => setTasks(res.data));
+    axios.get("https://quicklist-backend.onrender.com/tasks").then(res => setTasks(res.data));
   }, []);
 
   // Add new task
   const addTask = async () => {
     if (!title) return;
-    const res = await axios.post("http://localhost:5000/tasks", { title });
+    const res = await axios.post("https://quicklist-backend.onrender.com/tasks", { title });
     setTasks([...tasks, res.data]);
     setTitle("");
   };
@@ -23,14 +23,14 @@ function App() {
   const updateTask = async (id, oldTitle) => {
     const newTitle = prompt("Enter new title:", oldTitle);
     if (newTitle && newTitle !== oldTitle) {
-      const res = await axios.put(`http://localhost:5000/tasks/${id}`, { title: newTitle });
+      const res = await axios.put(`https://quicklist-backend.onrender.com/tasks/${id}`, { title: newTitle });
       setTasks(tasks.map(t => (t._id === id ? res.data : t)));
     }
   };
 
   // Delete a task
   const deleteTask = async (id) => {
-    await axios.delete(`http://localhost:5000/tasks/${id}`);
+    await axios.delete(`https://quicklist-backend.onrender.com/tasks/${id}`);
     setTasks(tasks.filter(t => t._id !== id));
   };
 
