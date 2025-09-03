@@ -1,0 +1,31 @@
+/* Center the app content nicely */
+.app-container {
+  min-height: 100vh;          /* full screen height */
+  display: flex;
+  left:auto;
+  right:auto;
+  justify-content: center;
+  align-items: center;
+  background-color: #f8f9fa;   /* light gray background */
+  padding: 20px;
+}
+
+/* Card-style wrapper */
+.app-card {
+  width: 100%;
+  max-width: 600px;           /* limit width for readability */
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  padding: 30px;
+}
+
+/* Task title spacing */
+.task-title {
+  font-weight: 500;
+}
+
+/* Buttons inside task list */
+.task-actions button {
+  min-width: 70px;
+}
